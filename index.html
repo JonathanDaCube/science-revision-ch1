@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="青春期的轉變互動溫習遊戲" />
+    <title>青春期探險隊｜科學 CH1 溫習遊戲</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="返回首頁">
+          <span class="brand-mark">1</span>
+          <span>
+            <small>科學 CH1</small>
+            <strong>青春期探險隊</strong>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span class="streak-pill">🔥 連勝 <b id="streakCount">0</b></span>
+          <button class="sound-button" id="soundButton" type="button" aria-label="切換音效">♫</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-panel" id="homeView">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="spark">✦</span> 今日任務：完成 4 個章節、20 道題</p>
+            <h1>準備好出發，<br /><span>探索青春期的轉變！</span></h1>
+            <p class="hero-text">
+              由嬰兒期一路走到老年期，每個階段都有不同的身體和心理特徵。
+              穿過知識森林，收集你的科學徽章吧！
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" id="startButton" type="button">
+                開始探險 <span>→</span>
+              </button>
+              <button class="text-button" id="quickFactsButton" type="button">先看看小百科</button>
+            </div>
+            <div class="hero-stats">
+              <div><b>4</b><span>探險章節</span></div>
+              <div><b>20</b><span>溫習題目</span></div>
+              <div><b>∞</b><span>重玩次數</span></div>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="青春期探險隊插圖">
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+            <div class="path"></div>
+            <div class="character character-boy"><span class="hair"></span><span class="face">•ᴗ•</span><span class="body blue"></span></div>
+            <div class="character character-girl"><span class="hair ponytail"></span><span class="face">•ᴗ•</span><span class="body coral"></span></div>
+            <div class="flag">GO!</div>
+            <div class="fact-bubble"><span>💡</span><b>小提示</b><br />青春期是成長的自然階段，每個人的步伐都不一樣。</div>
+            <div class="hero-badge">🌱<br /><b>成長</b></div>
+          </div>
+        </section>
+
+        <section class="facts-panel hidden" id="factsView">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">快速熱身</p>
+              <h2>青春期小百科</h2>
+            </div>
+            <button class="close-button" id="closeFactsButton" type="button">×</button>
+          </div>
+          <div class="fact-grid">
+            <article class="fact-card green"><span>🌱</span><h3>成長階段</h3><p>人的一生會經歷嬰兒期、兒童期、青春期、成年期和老年期。</p></article>
+            <article class="fact-card blue"><span>🧬</span><h3>生理變化</h3><p>青春期身體逐漸成熟，男孩和女孩會有不同的變化。</p></article>
+            <article class="fact-card pink"><span>💭</span><h3>心理變化</h3><p>開始更重視外表、同伴和自己的想法，也會想獨立處理事情。</p></article>
+            <article class="fact-card yellow"><span>💬</span><h3>好好溝通</h3><p>遇到困惑時，可以冷靜表達、耐心聆聽，和信任的人商量。</p></article>
+          </div>
+        </section>
+
+        <section class="game-view hidden" id="gameView">
+          <div class="game-header">
+            <div>
+              <p class="eyebrow">青春期探險隊 <span id="levelLabel">· 第 1 關</span></p>
+              <h2 id="gameTitle">成長階段車站</h2>
+            </div>
+            <div class="score-card"><span>目前分數</span><b id="scoreValue">0</b></div>
+          </div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <div class="challenge-card" id="challengeCard"></div>
+          <div class="game-footer">
+            <button class="quit-button" id="quitButton" type="button">← 返回地圖</button>
+            <span class="progress-label" id="progressLabel">本章 1 / 5 題 · 全部 1 / 20 題</span>
+          </div>
+        </section>
+
+        <section class="map-view hidden" id="mapView">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">你的探險地圖</p>
+              <h2>完成 4 個章節，每章 5 題</h2>
+            </div>
+            <div class="map-score">⭐ <b id="mapScore">0</b> 分</div>
+          </div>
+          <div class="map-grid">
+            <button class="map-stop active" data-level="0" type="button"><span class="stop-icon">🚂</span><b>成長車站</b><small>人生階段探索</small><i>開始</i></button>
+            <button class="map-stop locked" data-level="1" type="button"><span class="stop-icon">🧬</span><b>身體研究所</b><small>生理變化挑戰</small><i>待解鎖</i></button>
+            <button class="map-stop locked" data-level="2" type="button"><span class="stop-icon">🌙</span><b>月亮觀測站</b><small>月經週期快問快答</small><i>待解鎖</i></button>
+            <button class="map-stop locked" data-level="3" type="button"><span class="stop-icon">💬</span><b>溝通練習場</b><small>心理情境選擇</small><i>待解鎖</i></button>
+          </div>
+          <div class="map-tip"><span>🧭</span><p><b>探險提示：</b>答錯也沒關係，看看解析再試一次，知識會慢慢長成你的力量！</p></div>
+        </section>
+
+        <section class="result-view hidden" id="resultView">
+          <div class="result-card">
+            <div class="confetti">✦　✧　✦</div>
+            <div class="trophy">🏆</div>
+            <p class="eyebrow">任務完成！</p>
+            <h2>你是成長知識小達人</h2>
+            <p>你在青春期知識森林留下了漂亮的足跡。</p>
+            <div class="final-score"><span>總分</span><b id="finalScore">0</b><small>/ 2000</small></div>
+            <div class="result-actions"><button class="primary-button" id="retryButton" type="button">再玩一次 <span>↻</span></button><button class="text-button" id="homeButton" type="button">回到首頁</button></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-note">每個人的成長步伐都不同，溫柔地認識自己，也尊重別人的不同。 ♡</footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
